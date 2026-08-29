@@ -84,7 +84,9 @@ export function estimateFare(
     classMarkup: classMarkupPerPassenger * passengers,
     quotaDelta: Math.round((perPassenger - classMedian) * passengers),
     convenience: CONVENIENCE_PER_PASSENGER * passengers,
-    gst: Math.round((perPassenger * passengers + CONVENIENCE_PER_PASSENGER * passengers) * GST_RATE),
+    gst: Math.round(
+      (perPassenger * passengers + CONVENIENCE_PER_PASSENGER * passengers) * GST_RATE,
+    ),
     total: Math.round(
       perPassenger * passengers +
         CONVENIENCE_PER_PASSENGER * passengers +
@@ -94,7 +96,6 @@ export function estimateFare(
     high: Math.round(((fares[fares.length - 1] ?? 0) * factor) / 5) * 5,
   };
 }
-
 
 export function estimateTime(trains: Train[], cls: ClassCode): TimeEstimate | null {
   const matching = trains.filter((t) => t.availability.some((a) => a.cls === cls));

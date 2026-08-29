@@ -152,7 +152,11 @@ export function settleRefund(pnr: string): Booking | undefined {
   if (!booking || booking.refundStatus !== "pending") return undefined;
   const amount = booking.refundAmount ?? booking.total;
   const now = Date.now();
-  creditWallet(amount, `Refund for cancelled booking · PNR ${booking.pnr}`, booking.paidWith ?? "wallet");
+  creditWallet(
+    amount,
+    `Refund for cancelled booking · PNR ${booking.pnr}`,
+    booking.paidWith ?? "wallet",
+  );
   const settled: Booking = withEvent(
     {
       ...booking,
@@ -192,7 +196,12 @@ export function retryRefund(pnr: string): Booking | undefined {
   const now = Date.now();
   const retried = withEvent(
     { ...booking, refundStatus: "pending" as const, refundError: undefined },
-    { at: now, title: "Refund retried", detail: "Refund re-submitted to the payment rail", kind: "refund" },
+    {
+      at: now,
+      title: "Refund retried",
+      detail: "Refund re-submitted to the payment rail",
+      kind: "refund",
+    },
   );
   saveBooking(retried);
   return retried;
@@ -311,7 +320,8 @@ export function bookingTimeline(booking: Booking, now = Date.now()): TimelineSte
         : booking.refundStatus === "failed"
           ? {
               title: "Refund failed",
-              detail: booking.refundError ?? "The refund could not be processed. Retry from the receipt.",
+              detail:
+                booking.refundError ?? "The refund could not be processed. Retry from the receipt.",
               at: cancelledAt,
               state: "current",
             }
@@ -322,9 +332,7 @@ export function bookingTimeline(booking: Booking, now = Date.now()): TimelineSte
               state: "current",
             };
     return [
-      ...raw
-        .filter((s) => s.at <= cancelledAt)
-        .map((s) => ({ ...s, state: "done" as const })),
+      ...raw.filter((s) => s.at <= cancelledAt).map((s) => ({ ...s, state: "done" as const })),
       {
         title: "Booking cancelled",
         detail: `PNR ${booking.pnr} cancelled · refund ${booking.refundRef ?? "—"}`,
@@ -339,6 +347,12 @@ export function bookingTimeline(booking: Booking, now = Date.now()): TimelineSte
   return raw.map((s, i) => ({
     ...s,
     state:
-      currentIndex === -1 ? "done" : i < currentIndex ? "done" : i === currentIndex ? "current" : "upcoming",
+      currentIndex === -1
+        ? "done"
+        : i < currentIndex
+          ? "done"
+          : i === currentIndex
+            ? "current"
+            : "upcoming",
   }));
 }

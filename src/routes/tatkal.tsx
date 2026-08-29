@@ -51,7 +51,8 @@ export const Route = createFileRoute("/tatkal")({
       { property: "og:title", content: "Tatkal Booking" },
       {
         property: "og:description",
-        content: "Live Tatkal countdown, class-wise charges and one-tap booking for Indian Railways.",
+        content:
+          "Live Tatkal countdown, class-wise charges and one-tap booking for Indian Railways.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -161,11 +162,23 @@ function TatkalPage() {
           <div className="grid gap-3 md:grid-cols-[1fr_1fr_auto_auto]">
             <div className="space-y-1.5">
               <Label htmlFor="tatkal-from">From</Label>
-              <StationCombobox id="tatkal-from" label="From station" value={from} onChange={setFrom} exclude={to} />
+              <StationCombobox
+                id="tatkal-from"
+                label="From station"
+                value={from}
+                onChange={setFrom}
+                exclude={to}
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="tatkal-to">To</Label>
-              <StationCombobox id="tatkal-to" label="To station" value={to} onChange={setTo} exclude={from} />
+              <StationCombobox
+                id="tatkal-to"
+                label="To station"
+                value={to}
+                onChange={setTo}
+                exclude={from}
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="tatkal-date">Journey date</Label>
@@ -199,24 +212,36 @@ function TatkalPage() {
             const opensAt = tatkalOpensAt(effectiveDate, cls);
 
             return (
-              <article key={group} className="rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-rail">
+              <article
+                key={group}
+                className="rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-rail"
+              >
                 <div className="flex items-center justify-between">
                   <h2 className="inline-flex items-center gap-1.5 font-display text-lg font-semibold">
                     {group}
                     <InfoTip label={`How the ${group} countdown works`}>
                       Counts down to {group === "AC classes" ? "10:00 AM" : "11:00 AM"} IST one day
-                      before your journey date. When it hits zero the window opens and stays bookable
-                      until midnight IST of the travel day.
+                      before your journey date. When it hits zero the window opens and stays
+                      bookable until midnight IST of the travel day.
                     </InfoTip>
                   </h2>
                   <Badge variant={state === "open" ? "default" : "secondary"}>
-                    {state === "open" ? "Window open" : state === "closed" ? "Window closed" : "Opens soon"}
+                    {state === "open"
+                      ? "Window open"
+                      : state === "closed"
+                        ? "Window closed"
+                        : "Opens soon"}
                   </Badge>
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {group === "AC classes" ? "2A, 3A, CC, EC · 10:00 AM IST" : "SL, 2S · 11:00 AM IST"}
+                  {group === "AC classes"
+                    ? "2A, 3A, CC, EC · 10:00 AM IST"
+                    : "SL, 2S · 11:00 AM IST"}
                 </p>
-                <p className="mt-3 inline-flex items-center gap-2 font-mono text-xl font-semibold" aria-live="polite">
+                <p
+                  className="mt-3 inline-flex items-center gap-2 font-mono text-xl font-semibold"
+                  aria-live="polite"
+                >
                   <Timer className="size-5 text-accent" aria-hidden="true" />
                   {now == null
                     ? "--h --m --s"
@@ -236,7 +261,8 @@ function TatkalPage() {
             <TrainFront className="mx-auto size-10 text-primary opacity-60" aria-hidden="true" />
             <h2 className="mt-4 font-display text-lg font-bold">Select Origin &amp; Destination</h2>
             <p className="mt-1.5 text-sm text-muted-foreground max-w-md mx-auto">
-              Choose your origin station, destination, and travel date above, then click <strong>Check Tatkal</strong> to view live Tatkal quota availability and seat status.
+              Choose your origin station, destination, and travel date above, then click{" "}
+              <strong>Check Tatkal</strong> to view live Tatkal quota availability and seat status.
             </p>
           </div>
         ) : (
@@ -245,8 +271,8 @@ function TatkalPage() {
               Tatkal quota · {stationLabel(search.from!)} → {stationLabel(search.to!)}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground" aria-live="polite">
-              {new Date(search.date ?? tomorrowISO()).toDateString()} · {results.length} of {allResults.length} trains
-              match your filters
+              {new Date(search.date ?? tomorrowISO()).toDateString()} · {results.length} of{" "}
+              {allResults.length} trains match your filters
             </p>
 
             <div className="mt-4 rounded-2xl border border-border bg-card p-4 text-card-foreground">
@@ -254,8 +280,8 @@ function TatkalPage() {
                 <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
                   Coach type
                   <InfoTip label="Coach type filter help">
-                    AC coaches (2A, 3A, CC, EC) open at 10:00 AM IST; non-AC coaches (SL, 2S) open at
-                    11:00 AM IST. 1A has no Tatkal quota.
+                    AC coaches (2A, 3A, CC, EC) open at 10:00 AM IST; non-AC coaches (SL, 2S) open
+                    at 11:00 AM IST. 1A has no Tatkal quota.
                   </InfoTip>
                 </span>
                 <div role="group" aria-label="Coach type" className="flex flex-wrap gap-2">

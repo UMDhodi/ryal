@@ -13,7 +13,6 @@ import appCss from "../styles.css?url";
 import { registerServiceWorker } from "../lib/register-sw";
 import { prewarmRailLoader } from "../components/ui/rail-loader";
 
-
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -39,8 +38,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-  }, [error]);
+  useEffect(() => {}, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -111,7 +109,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/icon-192.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
-
   }),
 
   shellComponent: RootShell,
@@ -137,7 +134,6 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -145,9 +141,6 @@ function RootComponent() {
     registerServiceWorker();
     prewarmRailLoader();
   }, []);
-
-
-
 
   return (
     <QueryClientProvider client={queryClient}>

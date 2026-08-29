@@ -57,7 +57,13 @@ export function SearchCard({
       <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr]">
         <div className="space-y-1.5">
           <Label htmlFor="from">From</Label>
-          <StationCombobox id="from" label="From station" value={from} onChange={setFrom} exclude={to} />
+          <StationCombobox
+            id="from"
+            label="From station"
+            value={from}
+            onChange={setFrom}
+            exclude={to}
+          />
         </div>
 
         <div className="flex items-end justify-center pb-1">
@@ -77,14 +83,16 @@ export function SearchCard({
           <Label htmlFor="to">To</Label>
           <StationCombobox id="to" label="To station" value={to} onChange={setTo} exclude={from} />
         </div>
-
       </div>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
         <div className="space-y-1.5">
           <Label htmlFor="date">Journey date</Label>
           <div className="relative">
-            <CalendarDays aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <CalendarDays
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+            />
             <Input
               id="date"
               type="date"

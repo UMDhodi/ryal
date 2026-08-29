@@ -63,7 +63,7 @@ export async function fetchLiveStatus(trainNumber: string): Promise<LiveStatus> 
     }
   }
 
-  const baseDelay = (seed + tick) % 19 === 0 ? 0 : (seed % 14);
+  const baseDelay = (seed + tick) % 19 === 0 ? 0 : seed % 14;
   const stops: LiveStop[] = routeStations.map((s, i) => {
     const isFirst = i === 0;
     const isLast = i === routeStations.length - 1;
@@ -72,7 +72,13 @@ export async function fetchLiveStatus(trainNumber: string): Promise<LiveStatus> 
     const actualTime = addMinutes(scheduledTime, stopDelay);
 
     // Calculate passed status based on progress tick
-    const progressLimit = Math.max(1, Math.min(routeStations.length - 1, ((seed + Math.floor(tick / 2)) % routeStations.length) + 1));
+    const progressLimit = Math.max(
+      1,
+      Math.min(
+        routeStations.length - 1,
+        ((seed + Math.floor(tick / 2)) % routeStations.length) + 1,
+      ),
+    );
     const passed = i < progressLimit;
 
     return {
@@ -101,7 +107,12 @@ export async function fetchLiveStatus(trainNumber: string): Promise<LiveStatus> 
   };
 }
 
-export function findTrain(number: string, from: string, to: string, date: string): Train | undefined {
+export function findTrain(
+  number: string,
+  from: string,
+  to: string,
+  date: string,
+): Train | undefined {
   return searchTrains(from, to, date).find((t) => t.number === number);
 }
 

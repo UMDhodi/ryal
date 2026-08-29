@@ -63,7 +63,11 @@ export function AuthDialog({ open, onOpenChange, defaultTab = "signin" }: AuthDi
       }, 700);
     } catch (err: any) {
       const msg = err.message || "Failed to sign in";
-      if (msg.includes("user-not-found") || msg.includes("wrong-password") || msg.includes("invalid-credential")) {
+      if (
+        msg.includes("user-not-found") ||
+        msg.includes("wrong-password") ||
+        msg.includes("invalid-credential")
+      ) {
         setError("Invalid email or password. Please try again.");
       } else if (msg.includes("invalid-email")) {
         setError("Please enter a valid email address.");
@@ -133,7 +137,8 @@ export function AuthDialog({ open, onOpenChange, defaultTab = "signin" }: AuthDi
 
         {!isFirebaseConfigured && (
           <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-600 dark:text-amber-400">
-            <strong>Notice:</strong> Firebase keys are not added in <code>.env</code> yet. Add your project configuration in <code>.env</code> to activate live cloud synchronization.
+            <strong>Notice:</strong> Firebase keys are not added in <code>.env</code> yet. Add your
+            project configuration in <code>.env</code> to activate live cloud synchronization.
           </div>
         )}
 
@@ -151,7 +156,15 @@ export function AuthDialog({ open, onOpenChange, defaultTab = "signin" }: AuthDi
           </div>
         )}
 
-        <Tabs value={tab} onValueChange={(v) => { setTab(v as any); setError(""); setSuccess(""); }} className="mt-2">
+        <Tabs
+          value={tab}
+          onValueChange={(v) => {
+            setTab(v as any);
+            setError("");
+            setSuccess("");
+          }}
+          className="mt-2"
+        >
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="signin">Sign In</TabsTrigger>
             <TabsTrigger value="signup">Create Account</TabsTrigger>

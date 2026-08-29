@@ -59,12 +59,19 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const Comp = asChild ? Slot : "button";
     const [busy, setBusy] = React.useState(false);
     const mounted = React.useRef(true);
-    React.useEffect(() => () => { mounted.current = false; }, []);
+    React.useEffect(
+      () => () => {
+        mounted.current = false;
+      },
+      [],
+    );
 
     const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
       const result = onClick?.(event) as unknown;
       if (!autoLoading || asChild) return;
-      const stop = () => { if (mounted.current) setBusy(false); };
+      const stop = () => {
+        if (mounted.current) setBusy(false);
+      };
       setBusy(true);
       if (result && typeof (result as Promise<unknown>).then === "function") {
         void (result as Promise<unknown>).then(stop, stop);
@@ -97,10 +104,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {isLoading ? (
-          <RailLoader
-            className={size === "icon" ? "size-5" : "-my-1 size-6"}
-            label="Working"
-          />
+          <RailLoader className={size === "icon" ? "size-5" : "-my-1 size-6"} label="Working" />
         ) : null}
         {size === "icon" && isLoading ? null : children}
       </Comp>

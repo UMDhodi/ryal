@@ -216,7 +216,9 @@ function TrainsPage() {
             <TrainFront className="mx-auto size-10 text-primary opacity-60" aria-hidden="true" />
             <h2 className="mt-4 font-display text-lg font-bold">Select Origin &amp; Destination</h2>
             <p className="mt-1.5 text-sm text-muted-foreground max-w-md mx-auto">
-              Pick your departure and arrival stations above, then click <strong>Search trains</strong> to view live seat availability, confirmation probability, and fares.
+              Pick your departure and arrival stations above, then click{" "}
+              <strong>Search trains</strong> to view live seat availability, confirmation
+              probability, and fares.
             </p>
           </div>
         ) : (
@@ -230,7 +232,9 @@ function TrainsPage() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold tracking-tight">Fare &amp; Travel-Time Estimator</span>
+                      <span className="text-sm font-semibold tracking-tight">
+                        Fare &amp; Travel-Time Estimator
+                      </span>
                       <span
                         className={cn(
                           "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium transition-all duration-300",
@@ -249,7 +253,8 @@ function TrainsPage() {
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Dynamic breakdown of class markups, travel time, convenience fees and quota rules
+                      Dynamic breakdown of class markups, travel time, convenience fees and quota
+                      rules
                     </p>
                   </div>
                 </div>
@@ -295,7 +300,9 @@ function TrainsPage() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
                 <div className="flex items-center gap-2">
                   <Filter className="size-4 text-primary" aria-hidden="true" />
-                  <h2 className="text-sm font-semibold tracking-tight">Filters &amp; Express Sorting</h2>
+                  <h2 className="text-sm font-semibold tracking-tight">
+                    Filters &amp; Express Sorting
+                  </h2>
                   {activeFiltersCount > 0 && (
                     <Badge variant="default" className="text-[11px] px-2 py-0.5">
                       {activeFiltersCount} active
@@ -318,7 +325,10 @@ function TrainsPage() {
               {/* Sort By Row */}
               <div className="mt-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <SlidersHorizontal className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                  <SlidersHorizontal
+                    className="size-3.5 text-muted-foreground"
+                    aria-hidden="true"
+                  />
                   <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                     Sort by
                   </span>
@@ -341,7 +351,13 @@ function TrainsPage() {
                             : "border-border bg-background/50 hover:bg-secondary hover:text-foreground text-muted-foreground",
                         )}
                       >
-                        <Icon className={cn("size-3.5", isSelected ? "text-primary-foreground" : "text-muted-foreground")} aria-hidden="true" />
+                        <Icon
+                          className={cn(
+                            "size-3.5",
+                            isSelected ? "text-primary-foreground" : "text-muted-foreground",
+                          )}
+                          aria-hidden="true"
+                        />
                         <span>{s.label}</span>
                       </button>
                     );
@@ -357,7 +373,11 @@ function TrainsPage() {
                     Departure Time
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by departure time slot">
+                <div
+                  className="flex flex-wrap gap-2"
+                  role="group"
+                  aria-label="Filter by departure time slot"
+                >
                   {TIME_SLOTS.map((slot) => {
                     const Icon = slot.icon;
                     const isSelected = timeSlot === slot.id;
@@ -374,9 +394,20 @@ function TrainsPage() {
                             : "border-border bg-background/50 hover:bg-secondary hover:text-foreground text-muted-foreground",
                         )}
                       >
-                        <Icon className={cn("size-3.5", isSelected ? "text-accent-foreground" : "text-muted-foreground")} aria-hidden="true" />
+                        <Icon
+                          className={cn(
+                            "size-3.5",
+                            isSelected ? "text-accent-foreground" : "text-muted-foreground",
+                          )}
+                          aria-hidden="true"
+                        />
                         <span>{slot.label}</span>
-                        <span className={cn("text-[10px] opacity-75", isSelected ? "text-accent-foreground" : "text-muted-foreground")}>
+                        <span
+                          className={cn(
+                            "text-[10px] opacity-75",
+                            isSelected ? "text-accent-foreground" : "text-muted-foreground",
+                          )}
+                        >
                           ({slot.time})
                         </span>
                       </button>
@@ -394,7 +425,11 @@ function TrainsPage() {
                       Train Type
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by train type">
+                  <div
+                    className="flex flex-wrap gap-2"
+                    role="group"
+                    aria-label="Filter by train type"
+                  >
                     {TRAIN_TYPES.map((t) => {
                       const isSelected = trainType === t;
                       return (
@@ -444,7 +479,8 @@ function TrainsPage() {
                 </Badge>
                 {timeSlot !== "ALL" && (
                   <Badge variant="outline" className="text-xs">
-                    {TIME_SLOTS.find((s) => s.id === timeSlot)?.label} ({TIME_SLOTS.find((s) => s.id === timeSlot)?.time})
+                    {TIME_SLOTS.find((s) => s.id === timeSlot)?.label} (
+                    {TIME_SLOTS.find((s) => s.id === timeSlot)?.time})
                   </Badge>
                 )}
                 {trainType !== "ALL" && (
@@ -461,16 +497,18 @@ function TrainsPage() {
                 <TrainResultsSkeleton />
               ) : results.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-border bg-card p-12 text-center shadow-sm">
-                  <TrainFront className="mx-auto size-10 text-muted-foreground/60" aria-hidden="true" />
-                  <p className="mt-3 font-semibold text-base">No trains match your selected filters</p>
-                  <p className="mt-1 text-sm text-muted-foreground max-w-md mx-auto">
-                    Try choosing a different departure time slot, train type, or reset your filters to see all available trains.
+                  <TrainFront
+                    className="mx-auto size-10 text-muted-foreground/60"
+                    aria-hidden="true"
+                  />
+                  <p className="mt-3 font-semibold text-base">
+                    No trains match your selected filters
                   </p>
-                  <Button
-                    variant="outline"
-                    className="mt-5 gap-2"
-                    onClick={resetFilters}
-                  >
+                  <p className="mt-1 text-sm text-muted-foreground max-w-md mx-auto">
+                    Try choosing a different departure time slot, train type, or reset your filters
+                    to see all available trains.
+                  </p>
+                  <Button variant="outline" className="mt-5 gap-2" onClick={resetFilters}>
                     <RotateCcw className="size-4" aria-hidden="true" /> Reset all filters
                   </Button>
                 </div>
@@ -491,4 +529,3 @@ function TrainsPage() {
     </div>
   );
 }
-

@@ -215,7 +215,15 @@ export function searchTrains(from: string, to: string, date?: string): Train[] {
     const base = 320 + Math.floor(rand() * 400);
 
     const availability: Availability[] = classes.map((cls: ClassCode, idx: number) => {
-      const multiplier: number = { EC: 4.6, "1A": 5.2, "2A": 3.1, "3A": 2.2, CC: 1.9, SL: 1, "2S": 0.6 }[cls];
+      const multiplier: number = {
+        EC: 4.6,
+        "1A": 5.2,
+        "2A": 3.1,
+        "3A": 2.2,
+        CC: 1.9,
+        SL: 1,
+        "2S": 0.6,
+      }[cls];
       const roll = rand();
       const status: Availability["status"] = roll > 0.62 ? "AVAILABLE" : roll > 0.32 ? "RAC" : "WL";
       return {
@@ -295,7 +303,8 @@ export function lookupPnr(
   const rand = seeded(pnr);
   const station = pick(STATIONS, rand());
   let dest = pick(STATIONS, rand());
-  if (dest.code === station.code) dest = STATIONS[(STATIONS.indexOf(dest) + 3) % STATIONS.length] as Station;
+  if (dest.code === station.code)
+    dest = STATIONS[(STATIONS.indexOf(dest) + 3) % STATIONS.length] as Station;
   const n = 1 + Math.floor(rand() * 3);
   const coaches = ["B1", "B4", "A1", "S6", "C3"];
 

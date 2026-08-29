@@ -3,7 +3,6 @@ import { TrainFront } from "lucide-react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/utils";
 
-
 // lottie-react touches the DOM on import, so keep it out of the SSR graph.
 const Lottie = lazy(async () => {
   const { Lottie: LottieComp } = await import("lottie-react");
@@ -40,13 +39,14 @@ export function prewarmRailLoader() {
     void loadAnimation();
     void import("lottie-react");
   };
-  const ric = (window as unknown as {
-    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-  }).requestIdleCallback;
+  const ric = (
+    window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    }
+  ).requestIdleCallback;
   if (ric) ric(warm, { timeout: 2000 });
   else window.setTimeout(warm, 800);
 }
-
 
 /**
  * Branded bullet-train loading animation.

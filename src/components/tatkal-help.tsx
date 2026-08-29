@@ -14,12 +14,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { TATKAL_CHARGE, TATKAL_RULES } from "@/lib/tatkal";
 import { CLASS_LABELS, type ClassCode } from "@/lib/rail-data";
@@ -54,9 +49,10 @@ const FAQ: { q: string; a: ReactNode }[] = [
     q: "What exactly is the countdown showing?",
     a: (
       <>
-        Time left until the Tatkal window opens for that class group. Tatkal opens one day before the
-        journey date — 10:00 AM IST for AC classes and 11:00 AM IST for non-AC classes. Once it opens,
-        the counter switches to “Book now” and stays bookable until midnight IST of the journey date.
+        Time left until the Tatkal window opens for that class group. Tatkal opens one day before
+        the journey date — 10:00 AM IST for AC classes and 11:00 AM IST for non-AC classes. Once it
+        opens, the counter switches to “Book now” and stays bookable until midnight IST of the
+        journey date.
       </>
     ),
   },
@@ -64,9 +60,10 @@ const FAQ: { q: string; a: ReactNode }[] = [
     q: "Who is eligible to book Tatkal?",
     a: (
       <>
-        Any passenger travelling within one day of booking, with a maximum of 4 passengers on a single
-        Tatkal ticket. One original photo ID (Aadhaar, PAN, passport, driving licence or voter ID) must
-        be carried during the journey. AC First Class (1A) has no Tatkal quota at all.
+        Any passenger travelling within one day of booking, with a maximum of 4 passengers on a
+        single Tatkal ticket. One original photo ID (Aadhaar, PAN, passport, driving licence or
+        voter ID) must be carried during the journey. AC First Class (1A) has no Tatkal quota at
+        all.
       </>
     ),
   },
@@ -74,7 +71,8 @@ const FAQ: { q: string; a: ReactNode }[] = [
     q: "How is the Tatkal charge calculated?",
     a: (
       <>
-        Tatkal charge is a flat per-class amount added <em>per passenger</em> on top of the base fare:
+        Tatkal charge is a flat per-class amount added <em>per passenger</em> on top of the base
+        fare:
         <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-xs">
           {(Object.keys(TATKAL_CHARGE) as ClassCode[]).map((cls) => (
             <li key={cls} className="flex justify-between">
@@ -93,8 +91,8 @@ const FAQ: { q: string; a: ReactNode }[] = [
     q: "Can I cancel a Tatkal ticket?",
     a: (
       <>
-        Confirmed Tatkal tickets are non-refundable. Refunds apply only when the train is cancelled or
-        runs abnormally late, or when the ticket stays waitlisted after charting.
+        Confirmed Tatkal tickets are non-refundable. Refunds apply only when the train is cancelled
+        or runs abnormally late, or when the ticket stays waitlisted after charting.
       </>
     ),
   },
@@ -127,7 +125,9 @@ export function TatkalHelpDialog({ className }: { className?: string }) {
           {FAQ.map((item, i) => (
             <AccordionItem key={item.q} value={`faq-${i}`}>
               <AccordionTrigger className="text-left text-sm">{item.q}</AccordionTrigger>
-              <AccordionContent className="text-sm text-muted-foreground">{item.a}</AccordionContent>
+              <AccordionContent className="text-sm text-muted-foreground">
+                {item.a}
+              </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

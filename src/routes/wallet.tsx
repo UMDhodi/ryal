@@ -77,7 +77,16 @@ function WalletPage() {
             </p>
           </div>
           <Button asChild variant="secondary" className="ml-auto min-h-11">
-            <Link to="/trains" search={{ from: "", to: "", date: new Date().toISOString().slice(0, 10), cls: "ALL", quota: "General" }}>
+            <Link
+              to="/trains"
+              search={{
+                from: "",
+                to: "",
+                date: new Date().toISOString().slice(0, 10),
+                cls: "ALL",
+                quota: "General",
+              }}
+            >
               Book a ticket
             </Link>
           </Button>
@@ -125,15 +134,11 @@ function WalletPage() {
             Add between ₹10 and ₹50,000 per top-up.
           </p>
 
-          <PaymentMethods
-            value={method}
-            onChange={setMethod}
-            excludeWallet
-            label="Top up using"
-          />
+          <PaymentMethods value={method} onChange={setMethod} excludeWallet label="Top up using" />
 
           <Button type="submit" className="mt-5 min-h-11 px-8" disabled={!valid}>
-            <Plus className="size-4" aria-hidden="true" /> Add {valid ? formatRupees(value) : "money"}
+            <Plus className="size-4" aria-hidden="true" /> Add{" "}
+            {valid ? formatRupees(value) : "money"}
           </Button>
           <p className="mt-2 text-sm text-success" aria-live="polite">
             {message}
@@ -153,8 +158,9 @@ function WalletPage() {
             {txns.map((t) => (
               <li key={t.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
                 <span
-                  className={`flex size-8 items-center justify-center rounded-full ${t.type === "credit" ? "bg-success/15 text-success" : "bg-secondary"
-                    }`}
+                  className={`flex size-8 items-center justify-center rounded-full ${
+                    t.type === "credit" ? "bg-success/15 text-success" : "bg-secondary"
+                  }`}
                 >
                   {t.type === "credit" ? (
                     <ArrowDownLeft className="size-4" aria-hidden="true" />

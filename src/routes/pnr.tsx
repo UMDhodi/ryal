@@ -139,7 +139,8 @@ function PnrPage() {
           )}
           {!error && !liveHint && pnr.length === 10 && (
             <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-success">
-              <CheckCircle2 className="size-4" aria-hidden="true" /> Looks good — press check status.
+              <CheckCircle2 className="size-4" aria-hidden="true" /> Looks good — press check
+              status.
             </p>
           )}
         </form>

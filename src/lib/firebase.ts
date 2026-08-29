@@ -43,9 +43,7 @@ const firebaseConfig = {
 };
 
 export const isFirebaseConfigured = Boolean(
-  firebaseConfig.apiKey &&
-  firebaseConfig.projectId &&
-  !firebaseConfig.apiKey.includes("YOUR_")
+  firebaseConfig.apiKey && firebaseConfig.projectId && !firebaseConfig.apiKey.includes("YOUR_"),
 );
 
 let app: FirebaseApp | null = null;
@@ -79,7 +77,9 @@ export type AuthUser = {
 
 export async function signUpWithEmail(email: string, pass: string, name?: string): Promise<User> {
   if (!auth) {
-    throw new Error("Firebase Auth is not configured. Add VITE_FIREBASE_API_KEY to your .env file.");
+    throw new Error(
+      "Firebase Auth is not configured. Add VITE_FIREBASE_API_KEY to your .env file.",
+    );
   }
   const credential = await createUserWithEmailAndPassword(auth, email, pass);
   if (name && credential.user) {
@@ -119,7 +119,9 @@ export async function signUpWithEmail(email: string, pass: string, name?: string
 
 export async function signInWithEmail(email: string, pass: string): Promise<User> {
   if (!auth) {
-    throw new Error("Firebase Auth is not configured. Add VITE_FIREBASE_API_KEY to your .env file.");
+    throw new Error(
+      "Firebase Auth is not configured. Add VITE_FIREBASE_API_KEY to your .env file.",
+    );
   }
   const credential = await signInWithEmailAndPassword(auth, email, pass);
   return credential.user;
@@ -192,7 +194,7 @@ export async function listBookingsFromFirebase(explicitUid?: string): Promise<Bo
 
   try {
     const snap = await getDocs(
-      query(collection(db, "users", uid, "bookings"), orderBy("bookedAt", "desc"), limit(50))
+      query(collection(db, "users", uid, "bookings"), orderBy("bookedAt", "desc"), limit(50)),
     );
     return snap.docs.map((d) => d.data() as Booking);
   } catch (err) {
@@ -201,7 +203,10 @@ export async function listBookingsFromFirebase(explicitUid?: string): Promise<Bo
   }
 }
 
-export async function getBookingFromFirebase(pnr: string, explicitUid?: string): Promise<Booking | null> {
+export async function getBookingFromFirebase(
+  pnr: string,
+  explicitUid?: string,
+): Promise<Booking | null> {
   if (!db) return null;
   const uid = explicitUid ?? (await getCurrentUserId());
 
@@ -235,7 +240,7 @@ export async function deleteBookingFromFirebase(pnr: string, explicitUid?: strin
 
 export async function savePassengerToFirebase(
   passenger: PassengerProfile,
-  explicitUid?: string
+  explicitUid?: string,
 ): Promise<void> {
   const uid = explicitUid ?? (await getCurrentUserId());
   if (!db || !uid) return;
@@ -247,7 +252,9 @@ export async function savePassengerToFirebase(
   }
 }
 
-export async function listPassengersFromFirebase(explicitUid?: string): Promise<PassengerProfile[]> {
+export async function listPassengersFromFirebase(
+  explicitUid?: string,
+): Promise<PassengerProfile[]> {
   const uid = explicitUid ?? (await getCurrentUserId());
   if (!db || !uid) return [];
 
@@ -297,7 +304,7 @@ export async function getWalletFromFirebase(explicitUid?: string): Promise<Fires
 
 export async function saveWalletToFirebase(
   walletState: FirestoreWallet,
-  explicitUid?: string
+  explicitUid?: string,
 ): Promise<void> {
   const uid = explicitUid ?? (await getCurrentUserId());
   if (!db || !uid) return;
@@ -313,7 +320,10 @@ export async function saveWalletToFirebase(
 // 6. User Recent Searches & PNR History
 // ---------------------------------------------------------------------------
 
-export async function saveSearchToFirebase(search: RecentSearch, explicitUid?: string): Promise<void> {
+export async function saveSearchToFirebase(
+  search: RecentSearch,
+  explicitUid?: string,
+): Promise<void> {
   const uid = explicitUid ?? (await getCurrentUserId());
   if (!db || !uid) return;
 
@@ -331,7 +341,7 @@ export async function listSearchesFromFirebase(explicitUid?: string): Promise<Re
 
   try {
     const snap = await getDocs(
-      query(collection(db, "users", uid, "recentSearches"), orderBy("at", "desc"), limit(10))
+      query(collection(db, "users", uid, "recentSearches"), orderBy("at", "desc"), limit(10)),
     );
     return snap.docs.map((d) => d.data() as RecentSearch);
   } catch (err) {
@@ -340,7 +350,10 @@ export async function listSearchesFromFirebase(explicitUid?: string): Promise<Re
   }
 }
 
-export async function savePnrHistoryToFirebase(item: PnrHistoryItem, explicitUid?: string): Promise<void> {
+export async function savePnrHistoryToFirebase(
+  item: PnrHistoryItem,
+  explicitUid?: string,
+): Promise<void> {
   const uid = explicitUid ?? (await getCurrentUserId());
   if (!db || !uid) return;
 
@@ -355,7 +368,10 @@ export async function savePnrHistoryToFirebase(item: PnrHistoryItem, explicitUid
 // 7. Trains & Stations Catalog Seeding & Fetching
 // ---------------------------------------------------------------------------
 
-export async function seedCatalogToFirestore(): Promise<{ trainsCount: number; stationsCount: number }> {
+export async function seedCatalogToFirestore(): Promise<{
+  trainsCount: number;
+  stationsCount: number;
+}> {
   if (!db) return { trainsCount: 0, stationsCount: 0 };
 
   try {

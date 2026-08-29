@@ -90,7 +90,8 @@ export function ShareBookingCard({ booking }: { booking: Booking }) {
           </div>
           <p className="w-full text-xs text-muted-foreground">
             {new Date(booking.date).toDateString()} · {booking.passengers.length} passenger
-            {booking.passengers.length > 1 ? "s" : ""} · Status: {current?.title ?? "Booking placed"}
+            {booking.passengers.length > 1 ? "s" : ""} · Status:{" "}
+            {current?.title ?? "Booking placed"}
           </p>
         </div>
       </article>

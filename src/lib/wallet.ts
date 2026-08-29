@@ -20,7 +20,13 @@ export type PaymentMethod = {
 
 /** Every payment rail Rayl accepts (demo checkout — no money moves). */
 export const PAYMENT_METHODS: PaymentMethod[] = [
-  { id: "wallet", label: "Rayl Wallet", group: "wallet", note: "Instant, one-tap payment", color: "#0f4c81" },
+  {
+    id: "wallet",
+    label: "Rayl Wallet",
+    group: "wallet",
+    note: "Instant, one-tap payment",
+    color: "#0f4c81",
+  },
   { id: "upi", label: "UPI", group: "upi", note: "Pay with any UPI ID", color: "#0b8457" },
   { id: "gpay", label: "Google Pay", group: "upi", note: "UPI · instant", color: "#1a73e8" },
   { id: "phonepe", label: "PhonePe", group: "upi", note: "UPI · instant", color: "#5f259f" },
@@ -29,7 +35,13 @@ export const PAYMENT_METHODS: PaymentMethod[] = [
   { id: "amazonpay", label: "Amazon Pay", group: "wallet", note: "Wallet & UPI", color: "#ff9900" },
   { id: "rupay", label: "RuPay", group: "card", note: "Debit & credit cards", color: "#097969" },
   { id: "visa", label: "Visa", group: "card", note: "Debit & credit cards", color: "#1a1f71" },
-  { id: "mastercard", label: "Mastercard", group: "card", note: "Debit & credit cards", color: "#eb001b" },
+  {
+    id: "mastercard",
+    label: "Mastercard",
+    group: "card",
+    note: "Debit & credit cards",
+    color: "#eb001b",
+  },
 ];
 
 export const GROUP_LABELS: Record<PaymentGroup, string> = {
@@ -91,7 +103,14 @@ export function debitWallet(amount: number, label: string): boolean {
   const next: WalletState = {
     balance: state.balance - amount,
     txns: [
-      { id: `${Date.now()}`, type: "debit" as const, amount, label, method: "wallet", at: Date.now() },
+      {
+        id: `${Date.now()}`,
+        type: "debit" as const,
+        amount,
+        label,
+        method: "wallet",
+        at: Date.now(),
+      },
       ...state.txns,
     ].slice(0, 30),
   };

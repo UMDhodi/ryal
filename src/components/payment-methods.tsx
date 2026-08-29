@@ -1,14 +1,8 @@
 import { Check } from "lucide-react";
-import {
-  GROUP_LABELS,
-  PAYMENT_METHODS,
-  formatRupees,
-  type PaymentGroup,
-} from "@/lib/wallet";
+import { GROUP_LABELS, PAYMENT_METHODS, formatRupees, type PaymentGroup } from "@/lib/wallet";
 import { PaymentIcon } from "@/components/payment-icons";
 
 const GROUP_ORDER: PaymentGroup[] = ["wallet", "upi", "card"];
-
 
 type Props = {
   value: string;

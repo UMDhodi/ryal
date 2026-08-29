@@ -11,7 +11,6 @@ import {
   IndianRupee,
   ReceiptIndianRupee,
   ShieldCheck,
-
   TrainFront,
   UserRound,
   X,
@@ -45,6 +44,9 @@ import { PaymentMethods } from "@/components/payment-methods";
 import { TATKAL_CHARGE, openingTimeLabel, windowState } from "@/lib/tatkal";
 import { InfoTip, TatkalHelpDialog } from "@/components/tatkal-help";
 import { formatRupees, paymentMethod, useWallet } from "@/lib/wallet";
+import { CancelBookingDialog } from "@/components/cancel-booking-dialog";
+import { TicketPrintModal } from "@/components/ticket-print-modal";
+import { TicketQrCard } from "@/components/ticket-qr-card";
 import { RequireAuth } from "@/components/require-auth";
 
 type BookSearch = {
@@ -126,7 +128,6 @@ function BookPage() {
   const [topupMethod, setTopupMethod] = useState("upi");
   const [topupNote, setTopupNote] = useState("");
 
-
   const topUp = (amount: number) => {
     wallet.addMoney(amount, topupMethod);
     setPayError("");
@@ -141,7 +142,9 @@ function BookPage() {
     let walletBalanceAfter = wallet.balance;
     if (method === "wallet") {
       if (!wallet.pay(total, `Ticket for ${train.number} ${train.name}`)) {
-        setPayError("Wallet balance is too low for this booking. Top up below or pick another method.");
+        setPayError(
+          "Wallet balance is too low for this booking. Top up below or pick another method.",
+        );
         return;
       }
       walletDebit = total;
@@ -156,16 +159,14 @@ function BookPage() {
           ? "A"
           : cls === "3A"
             ? "B"
-            : cls === "3E"
-              ? "M"
-              : cls === "CC"
-                ? "C"
-                : cls === "EC"
-                  ? "E"
-                  : cls === "2S"
-                    ? "D"
-                    : "S";
-    const coachNum = 1 + (Math.floor(Math.random() * 3));
+            : cls === "CC"
+              ? "C"
+              : cls === "EC"
+                ? "E"
+                : cls === "2S"
+                  ? "D"
+                  : "S";
+    const coachNum = 1 + Math.floor(Math.random() * 3);
     const startSeat = 7 + Math.floor(Math.random() * 35);
 
     const booking: Booking = {
@@ -234,7 +235,6 @@ function BookPage() {
     setConfirmed(booking);
   };
 
-
   const selected: Availability | undefined = train?.availability.find((a) => a.cls === cls);
   const fare = selected?.fare ?? 0;
   const isTatkal = search.quota.includes("Tatkal");
@@ -244,7 +244,6 @@ function BookPage() {
   const total = fare * passengers.length + convenience;
   const walletShort = method === "wallet" && wallet.ready && wallet.balance < total;
   const shortfall = Math.max(0, total - wallet.balance);
-
 
   const passengersValid = passengers.every(
     (p) => p.name.trim().length > 1 && Number(p.age) > 0 && Number(p.age) < 121,
@@ -261,7 +260,16 @@ function BookPage() {
             This booking link is missing a valid train. Search again to pick a service.
           </p>
           <Button asChild className="mt-6 min-h-11">
-            <Link to="/trains" search={{ from: search.from, to: search.to, date: search.date, cls: "ALL", quota: search.quota }}>
+            <Link
+              to="/trains"
+              search={{
+                from: search.from,
+                to: search.to,
+                date: search.date,
+                cls: "ALL",
+                quota: search.quota,
+              }}
+            >
               Find trains
             </Link>
           </Button>
@@ -294,32 +302,40 @@ function BookPage() {
               . Demo booking, no real payment was taken and no seat was reserved.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Button asChild className="min-h-11">
+              <TicketPrintModal
+                booking={confirmed}
+                trigger={
+                  <Button type="button" className="min-h-11 gap-1.5">
+                    <Download className="size-4" aria-hidden="true" /> Print / Download PDF
+                  </Button>
+                }
+              />
+              <CancelBookingDialog
+                booking={confirmed}
+                onCancelled={(updated) => setConfirmed(updated)}
+                trigger={
+                  <Button type="button" variant="destructive" className="min-h-11 gap-1.5">
+                    <X className="size-4" aria-hidden="true" /> Cancel Ticket
+                  </Button>
+                }
+              />
+              <Button asChild variant="outline" className="min-h-11">
                 <Link to="/receipt" search={{ pnr: confirmed.pnr }}>
-                  <ReceiptIndianRupee className="size-4" aria-hidden="true" /> View payment receipt
+                  <ReceiptIndianRupee className="size-4" aria-hidden="true" /> View receipt
                 </Link>
               </Button>
-              <Button
-                type="button"
-                variant="outline"
-                className="min-h-11"
-                onClick={() => void downloadTicketPdf(confirmed)}
-              >
-                <Download className="size-4" aria-hidden="true" /> Download PDF ticket
-              </Button>
               <Button asChild variant="outline" className="min-h-11">
-
                 <Link to="/booking" search={{ pnr: confirmed.pnr }}>
                   Track booking status
                 </Link>
-              </Button>
-              <Button asChild variant="outline" className="min-h-11">
-                <Link to="/pnr">Check PNR status</Link>
               </Button>
               <Button asChild variant="ghost" className="min-h-11">
                 <Link to="/">Back to home</Link>
               </Button>
             </div>
+          </div>
+          <div className="mt-6">
+            <TicketQrCard booking={confirmed} />
           </div>
           <div className="mt-6 text-left">
             <ShareBookingCard booking={confirmed} />
@@ -359,8 +375,8 @@ function BookPage() {
             {train.number} · {train.name}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {stationLabel(train.from)} {train.departure} → {stationLabel(train.to)} {train.arrival} ·{" "}
-            {formatDuration(train.durationMins)} · {new Date(search.date).toDateString()}
+            {stationLabel(train.from)} {train.departure} → {stationLabel(train.to)} {train.arrival}{" "}
+            · {formatDuration(train.durationMins)} · {new Date(search.date).toDateString()}
           </p>
         </header>
 
@@ -421,7 +437,9 @@ function BookPage() {
                       aria-pressed={active}
                       aria-label={`${CLASS_LABELS[a.cls]}, fare ${a.fare} rupees, ${a.status === "AVAILABLE" ? `${a.count} seats available` : `${a.status} ${a.count}`}`}
                       className={`rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-                        active ? "border-primary bg-primary/5" : "border-border hover:bg-secondary/50"
+                        active
+                          ? "border-primary bg-primary/5"
+                          : "border-border hover:bg-secondary/50"
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -452,7 +470,10 @@ function BookPage() {
               <h2 className="font-display text-lg font-semibold">Passenger details</h2>
 
               {profiles.length > 0 && (
-                <section className="mt-4 rounded-xl border border-border bg-secondary/40 p-4" aria-labelledby="saved-travellers">
+                <section
+                  className="mt-4 rounded-xl border border-border bg-secondary/40 p-4"
+                  aria-labelledby="saved-travellers"
+                >
                   <h3 id="saved-travellers" className="text-sm font-semibold">
                     Saved travellers
                   </h3>
@@ -467,8 +488,7 @@ function BookPage() {
                             type="button"
                             onClick={() => {
                               const emptyIndex = passengers.findIndex((x) => !x.name.trim());
-                              const target =
-                                emptyIndex === -1 ? passengers.length : emptyIndex;
+                              const target = emptyIndex === -1 ? passengers.length : emptyIndex;
                               const filled = {
                                 name: prof.name,
                                 age: prof.age,
@@ -485,7 +505,10 @@ function BookPage() {
                             aria-label={`Auto-fill ${prof.name}, age ${prof.age}`}
                             className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                           >
-                            <UserRound className="size-4 text-muted-foreground" aria-hidden="true" />
+                            <UserRound
+                              className="size-4 text-muted-foreground"
+                              aria-hidden="true"
+                            />
                             <span className="font-medium">{prof.name}</span>
                             <span className="text-xs text-muted-foreground">
                               {prof.age} · {prof.gender}
@@ -512,32 +535,32 @@ function BookPage() {
                     <div className="flex items-center justify-between">
                       <h3 className="text-sm font-semibold">Passenger {i + 1}</h3>
                       <div className="flex items-center gap-1">
-                      {p.name.trim().length > 1 && Number(p.age) > 0 && (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="min-h-11"
-                          disabled={has(profileId(p.name, p.age))}
-                          onClick={() => saveProfile(p)}
-                          aria-label={`Save ${p.name} as a traveller profile`}
-                        >
-                          <BookmarkPlus className="size-4" aria-hidden="true" />
-                          {has(profileId(p.name, p.age)) ? "Saved" : "Save traveller"}
-                        </Button>
-                      )}
-                      {passengers.length > 1 && (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="min-h-11"
-                          onClick={() => setPassengers(passengers.filter((_, j) => j !== i))}
-                          aria-label={`Remove passenger ${i + 1}`}
-                        >
-                          Remove
-                        </Button>
-                      )}
+                        {p.name.trim().length > 1 && Number(p.age) > 0 && (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="min-h-11"
+                            disabled={has(profileId(p.name, p.age))}
+                            onClick={() => saveProfile(p)}
+                            aria-label={`Save ${p.name} as a traveller profile`}
+                          >
+                            <BookmarkPlus className="size-4" aria-hidden="true" />
+                            {has(profileId(p.name, p.age)) ? "Saved" : "Save traveller"}
+                          </Button>
+                        )}
+                        {passengers.length > 1 && (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="min-h-11"
+                            onClick={() => setPassengers(passengers.filter((_, j) => j !== i))}
+                            aria-label={`Remove passenger ${i + 1}`}
+                          >
+                            Remove
+                          </Button>
+                        )}
                       </div>
                     </div>
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -796,7 +819,6 @@ function BookPage() {
                 </div>
               </div>
 
-
               <PaymentMethods
                 value={method}
                 onChange={(id) => {
@@ -817,13 +839,13 @@ function BookPage() {
                     id="wallet-short-title"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-warning-foreground"
                   >
-                    <AlertTriangle className="size-4" aria-hidden="true" /> Wallet balance is short by{" "}
-                    {formatRupees(shortfall)}
+                    <AlertTriangle className="size-4" aria-hidden="true" /> Wallet balance is short
+                    by {formatRupees(shortfall)}
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">
                     Your wallet has {formatRupees(wallet.balance)} but this booking costs{" "}
-                    {formatRupees(total)}. Top up instantly below, or switch to a UPI / card option to
-                    continue. Checkout stays locked until the wallet covers the full amount.
+                    {formatRupees(total)}. Top up instantly below, or switch to a UPI / card option
+                    to continue. Checkout stays locked until the wallet covers the full amount.
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Button type="button" className="min-h-11" onClick={() => topUp(shortfall)}>
@@ -868,7 +890,6 @@ function BookPage() {
                 </p>
               )}
 
-
               <p className="mt-3 inline-flex items-center gap-2 text-xs text-muted-foreground">
                 <ShieldCheck className="size-4" aria-hidden="true" /> Demo checkout — no payment is
                 collected.
@@ -911,7 +932,6 @@ function BookPage() {
                   ? `Add ${formatRupees(shortfall)} to continue`
                   : `Pay ${formatRupees(total)} & confirm`}
               </Button>
-
             )}
           </div>
         </section>

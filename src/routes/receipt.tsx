@@ -30,6 +30,8 @@ import {
 import { downloadTicketPdf } from "@/lib/ticket-pdf";
 import { formatRupees, paymentMethod } from "@/lib/wallet";
 import { CLASS_LABELS, stationLabel, type ClassCode } from "@/lib/rail-data";
+import { TicketPrintModal } from "@/components/ticket-print-modal";
+import { TicketQrCard } from "@/components/ticket-qr-card";
 import { RequireAuth } from "@/components/require-auth";
 
 export const Route = createFileRoute("/receipt")({
@@ -141,7 +143,6 @@ function ReceiptPage() {
     runRefund(next.pnr);
   };
 
-
   return (
     <div className="min-h-screen">
       <SiteHeader />
@@ -240,7 +241,9 @@ function ReceiptPage() {
               <PaymentIcon id={method.id} className="size-10" />
               <div className="min-w-0">
                 <p className="text-sm font-semibold">
-                  {cancelled ? `Cancelled · paid with ${method.label}` : `Paid with ${method.label}`}
+                  {cancelled
+                    ? `Cancelled · paid with ${method.label}`
+                    : `Paid with ${method.label}`}
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {cancelled
@@ -314,8 +317,6 @@ function ReceiptPage() {
               </div>
             )}
 
-
-
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-border p-4 text-sm">
                 <p className="font-semibold">
@@ -354,7 +355,9 @@ function ReceiptPage() {
                   <Row
                     label={cancelled ? "Net charged" : "Total paid"}
                     value={formatRupees(
-                      cancelled ? Math.max(0, booking.total - (booking.refundAmount ?? booking.total)) : booking.total,
+                      cancelled
+                        ? Math.max(0, booking.total - (booking.refundAmount ?? booking.total))
+                        : booking.total,
                     )}
                     strong
                   />
@@ -377,13 +380,14 @@ function ReceiptPage() {
             </ul>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button
-                type="button"
-                className="min-h-11"
-                onClick={() => void downloadTicketPdf(booking)}
-              >
-                <Download className="size-4" aria-hidden="true" /> Download PDF ticket
-              </Button>
+              <TicketPrintModal
+                booking={booking}
+                trigger={
+                  <Button type="button" className="min-h-11 gap-1.5">
+                    <Download className="size-4" aria-hidden="true" /> Print / Download PDF ticket
+                  </Button>
+                }
+              />
               <Button asChild variant="outline" className="min-h-11">
                 <Link to="/booking-details" search={{ pnr: booking.pnr }}>
                   Booking details <ArrowRight className="size-4" aria-hidden="true" />
@@ -408,6 +412,10 @@ function ReceiptPage() {
                   <XCircle className="size-4" aria-hidden="true" /> Cancel booking
                 </Button>
               )}
+            </div>
+
+            <div className="mt-6">
+              <TicketQrCard booking={booking} />
             </div>
 
             {confirmCancel && !cancelled && (
@@ -452,7 +460,6 @@ function ReceiptPage() {
               </div>
             )}
 
-
             {cancelNote && (
               <p className="mt-4 text-sm text-success" role="status">
                 {cancelNote}{" "}
@@ -461,7 +468,6 @@ function ReceiptPage() {
                 </Link>
               </p>
             )}
-
 
             <p className="mt-4 inline-flex items-center gap-2 text-xs text-muted-foreground">
               <ShieldCheck className="size-4" aria-hidden="true" /> Demo receipt — no real money was
@@ -500,7 +506,17 @@ function ReceiptPage() {
         {ready && bookings.length === 0 && !booking && (
           <p className="mt-8 inline-flex items-center gap-2 text-sm text-muted-foreground">
             <TrainFront className="size-4" aria-hidden="true" /> No bookings yet —{" "}
-            <Link to="/trains" search={{ from: "", to: "", date: new Date().toISOString().slice(0, 10), cls: "ALL", quota: "General" }} className="underline">
+            <Link
+              to="/trains"
+              search={{
+                from: "",
+                to: "",
+                date: new Date().toISOString().slice(0, 10),
+                cls: "ALL",
+                quota: "General",
+              }}
+              className="underline"
+            >
               find a train
             </Link>{" "}
             to create your first receipt.

@@ -54,7 +54,6 @@ export async function downloadTicketPdf(booking: Booking) {
     /* QR generation failed — ticket still renders without it */
   }
 
-
   const rows: Array<[string, string]> = [
     ["From", `${booking.from} - dep ${booking.departure}`],
     ["To", `${booking.to} - arr ${booking.arrival}`],

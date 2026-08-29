@@ -93,175 +93,188 @@ function Home() {
       <SiteHeader />
 
       <main id="main-content">
-      <section className="rail-hero relative overflow-hidden" aria-labelledby="hero-heading">
-        <div className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:pt-20">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium">
-              <TrainFront className="size-3.5" aria-hidden="true" /> 13,000+ trains · 7,000+ stations
-            </span>
-            <h1 id="hero-heading" className="mt-5 font-display text-4xl font-bold leading-[1.05] sm:text-6xl">
-              Indian Railways,
-              <br />
-              without the queue.
-            </h1>
-            <p className="mt-4 max-w-xl text-base opacity-90">
-              Search trains, read seat availability at a glance and check PNR status — all in one
-              fast, uncluttered place.
-            </p>
-          </div>
-
-          <div className="mt-10">
-            <SearchCard />
-            <RecentSearches />
-          </div>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {[
-              { to: "/pnr", icon: Ticket, label: "PNR status", desc: "Coach & berth details" },
-              { to: "/live", icon: Radio, label: "Live status", desc: "Delays & platforms" },
-              {
-                to: "/trains",
-                icon: TrainFront,
-                label: "All trains",
-                desc: "Between any stations",
-              },
-            ].map((q) => (
-              <Link
-                key={q.to}
-                to={q.to}
-                search={{}}
-                className="flex min-h-11 items-center gap-3 rounded-xl border border-white/15 bg-white/10 p-4 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        <section className="rail-hero relative overflow-hidden" aria-labelledby="hero-heading">
+          <div className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:pt-20">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium">
+                <TrainFront className="size-3.5" aria-hidden="true" /> 13,000+ trains · 7,000+
+                stations
+              </span>
+              <h1
+                id="hero-heading"
+                className="mt-5 font-display text-4xl font-bold leading-[1.05] sm:text-6xl"
               >
-                <q.icon className="size-5" aria-hidden="true" />
-                <div>
-                  <p className="text-sm font-semibold">{q.label}</p>
-                  <p className="text-xs opacity-80">{q.desc}</p>
-                </div>
-                <ArrowRight className="ml-auto size-4 opacity-70" aria-hidden="true" />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-6xl px-4">
-        <section className="py-14" aria-labelledby="popular-heading">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <h2 id="popular-heading" className="text-2xl font-bold">Popular routes</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Most searched journeys this week.
+                Indian Railways,
+                <br />
+                without the queue.
+              </h1>
+              <p className="mt-4 max-w-xl text-base opacity-90">
+                Search trains, read seat availability at a glance and check PNR status — all in one
+                fast, uncluttered place.
               </p>
             </div>
-          </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {POPULAR.map((r) => (
-              <Link
-                key={r.label}
-                to="/trains"
-                search={{ from: r.from, to: r.to }}
-                aria-label={`Search trains ${r.label}, from ${r.fare} rupees`}
-                className="card-lift rounded-2xl border border-border bg-card p-5 shadow-rail focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                <p className="font-display text-lg font-semibold">{r.label}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{r.trains} trains daily</p>
-                <p className="mt-4 inline-flex items-center text-sm font-medium">
-                  From&nbsp;
-                  <IndianRupee className="size-3.5" aria-hidden="true" />
-                  {r.fare}
-                  <ArrowRight className="ml-2 size-4 text-accent" aria-hidden="true" />
-                </p>
-              </Link>
-            ))}
+
+            <div className="mt-10">
+              <SearchCard />
+              <RecentSearches />
+            </div>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              {[
+                { to: "/pnr", icon: Ticket, label: "PNR status", desc: "Coach & berth details" },
+                { to: "/live", icon: Radio, label: "Live status", desc: "Delays & platforms" },
+                {
+                  to: "/trains",
+                  icon: TrainFront,
+                  label: "All trains",
+                  desc: "Between any stations",
+                },
+              ].map((q) => (
+                <Link
+                  key={q.to}
+                  to={q.to}
+                  search={{}}
+                  className="flex min-h-11 items-center gap-3 rounded-xl border border-white/15 bg-white/10 p-4 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <q.icon className="size-5" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold">{q.label}</p>
+                    <p className="text-xs opacity-80">{q.desc}</p>
+                  </div>
+                  <ArrowRight className="ml-auto size-4 opacity-70" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="rounded-3xl border border-border bg-card p-8 shadow-rail sm:p-10" aria-labelledby="features-heading">
-          <h2 id="features-heading" className="text-2xl font-bold">Built for the way India books</h2>
-          <div className="mt-8 grid gap-8 sm:grid-cols-3">
-            {FEATURES.map((f) => (
-              <div key={f.title}>
-                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-accent/15 text-accent-foreground">
-                  <f.icon className="size-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 text-base font-semibold">{f.title}</h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">{f.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-10" aria-label="Vande Bharat express">
-          <div className="relative overflow-hidden rounded-3xl border border-border shadow-rail">
-            <img
-              src={vandeBharatBanner}
-              alt="Saffron and white Vande Bharat express train speeding through the Indian countryside at sunset"
-              loading="lazy"
-              decoding="async"
-              width={1920}
-              height={720}
-              className="h-[22rem] w-full object-cover object-[70%_center] sm:h-72 sm:object-center md:h-80 lg:h-96"
-            />
-            <div className="banner-scrim absolute inset-0 flex items-end p-5 sm:p-8">
-              <div className="max-w-lg">
-                <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                  Vande Bharat
-                </p>
-                <h2 className="mt-1 font-display text-xl font-bold sm:text-2xl md:text-3xl">
-                  Semi-high speed, made in India
+        <div className="mx-auto max-w-6xl px-4">
+          <section className="py-14" aria-labelledby="popular-heading">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <h2 id="popular-heading" className="text-2xl font-bold">
+                  Popular routes
                 </h2>
-                <p className="mt-2 text-sm opacity-90">
-                  Chair car comfort at up to 160 km/h — now on 100+ routes across the country.
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Most searched journeys this week.
                 </p>
               </div>
             </div>
-          </div>
-
-          <ul className="mt-4 grid gap-4 sm:grid-cols-3">
-            {GALLERY.map((g) => (
-              <li
-                key={g.title}
-                className="relative overflow-hidden rounded-2xl border border-border shadow-rail"
-              >
-                <img
-                  src={g.src}
-                  alt={g.alt}
-                  loading="lazy"
-                  decoding="async"
-                  width={1024}
-                  height={768}
-                  className="h-44 w-full object-cover sm:h-40 md:h-48"
-                />
-                <div className="banner-scrim absolute inset-0 flex items-end p-4">
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold">{g.title}</p>
-                    <p className="text-xs opacity-85">{g.desc}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-
-        <section className="py-14" aria-labelledby="stations-heading">
-          <h2 id="stations-heading" className="text-2xl font-bold">Major stations</h2>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {STATIONS.map((s) => (
-              <li key={s.code}>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {POPULAR.map((r) => (
                 <Link
+                  key={r.label}
                   to="/trains"
-                  search={{ from: s.code }}
-                  aria-label={`Find trains departing from ${s.name}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 py-2 text-sm transition-colors hover:border-accent hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  search={{ from: r.from, to: r.to }}
+                  aria-label={`Search trains ${r.label}, from ${r.fare} rupees`}
+                  className="card-lift rounded-2xl border border-border bg-card p-5 shadow-rail focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
-                  {s.name} <span className="ml-1 font-mono text-xs text-muted-foreground">{s.code}</span>
+                  <p className="font-display text-lg font-semibold">{r.label}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{r.trains} trains daily</p>
+                  <p className="mt-4 inline-flex items-center text-sm font-medium">
+                    From&nbsp;
+                    <IndianRupee className="size-3.5" aria-hidden="true" />
+                    {r.fare}
+                    <ArrowRight className="ml-2 size-4 text-accent" aria-hidden="true" />
+                  </p>
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+              ))}
+            </div>
+          </section>
+
+          <section
+            className="rounded-3xl border border-border bg-card p-8 shadow-rail sm:p-10"
+            aria-labelledby="features-heading"
+          >
+            <h2 id="features-heading" className="text-2xl font-bold">
+              Built for the way India books
+            </h2>
+            <div className="mt-8 grid gap-8 sm:grid-cols-3">
+              {FEATURES.map((f) => (
+                <div key={f.title}>
+                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-accent/15 text-accent-foreground">
+                    <f.icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 text-base font-semibold">{f.title}</h3>
+                  <p className="mt-1.5 text-sm text-muted-foreground">{f.body}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-10" aria-label="Vande Bharat express">
+            <div className="relative overflow-hidden rounded-3xl border border-border shadow-rail">
+              <img
+                src={vandeBharatBanner}
+                alt="Saffron and white Vande Bharat express train speeding through the Indian countryside at sunset"
+                loading="lazy"
+                decoding="async"
+                width={1920}
+                height={720}
+                className="h-[22rem] w-full object-cover object-[70%_center] sm:h-72 sm:object-center md:h-80 lg:h-96"
+              />
+              <div className="banner-scrim absolute inset-0 flex items-end p-5 sm:p-8">
+                <div className="max-w-lg">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                    Vande Bharat
+                  </p>
+                  <h2 className="mt-1 font-display text-xl font-bold sm:text-2xl md:text-3xl">
+                    Semi-high speed, made in India
+                  </h2>
+                  <p className="mt-2 text-sm opacity-90">
+                    Chair car comfort at up to 160 km/h — now on 100+ routes across the country.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+              {GALLERY.map((g) => (
+                <li
+                  key={g.title}
+                  className="relative overflow-hidden rounded-2xl border border-border shadow-rail"
+                >
+                  <img
+                    src={g.src}
+                    alt={g.alt}
+                    loading="lazy"
+                    decoding="async"
+                    width={1024}
+                    height={768}
+                    className="h-44 w-full object-cover sm:h-40 md:h-48"
+                  />
+                  <div className="banner-scrim absolute inset-0 flex items-end p-4">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold">{g.title}</p>
+                      <p className="text-xs opacity-85">{g.desc}</p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="py-14" aria-labelledby="stations-heading">
+            <h2 id="stations-heading" className="text-2xl font-bold">
+              Major stations
+            </h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {STATIONS.map((s) => (
+                <li key={s.code}>
+                  <Link
+                    to="/trains"
+                    search={{ from: s.code }}
+                    aria-label={`Find trains departing from ${s.name}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 py-2 text-sm transition-colors hover:border-accent hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    {s.name}{" "}
+                    <span className="ml-1 font-mono text-xs text-muted-foreground">{s.code}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </main>
 
       <SiteFooter />

@@ -74,7 +74,8 @@ function PassengersPage() {
     e.preventDefault();
     const name = draft.name.trim();
     const age = Number(draft.age);
-    if (name.length < 2) return setError("Enter the traveller's full name (at least 2 characters).");
+    if (name.length < 2)
+      return setError("Enter the traveller's full name (at least 2 characters).");
     if (!draft.age || Number.isNaN(age) || age < 1 || age > 120)
       return setError("Enter a valid age between 1 and 120.");
     if (editingId) {
@@ -105,7 +106,10 @@ function PassengersPage() {
           className="mt-6 rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-rail"
           aria-labelledby="profile-form-title"
         >
-          <h2 id="profile-form-title" className="inline-flex items-center gap-2 font-display text-base font-semibold">
+          <h2
+            id="profile-form-title"
+            className="inline-flex items-center gap-2 font-display text-base font-semibold"
+          >
             <UserRound className="size-4 text-accent" aria-hidden="true" />
             {editingId ? "Edit traveller" : "Add a traveller"}
           </h2>
@@ -136,10 +140,7 @@ function PassengersPage() {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="profile-gender">Gender</Label>
-              <Select
-                value={draft.gender}
-                onValueChange={(v) => setDraft({ ...draft, gender: v })}
-              >
+              <Select value={draft.gender} onValueChange={(v) => setDraft({ ...draft, gender: v })}>
                 <SelectTrigger id="profile-gender" className="h-11">
                   <SelectValue />
                 </SelectTrigger>
@@ -195,7 +196,10 @@ function PassengersPage() {
 
         <section className="mt-8" aria-labelledby="saved-profiles">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 id="saved-profiles" className="inline-flex items-center gap-2 font-display text-base font-semibold">
+            <h2
+              id="saved-profiles"
+              className="inline-flex items-center gap-2 font-display text-base font-semibold"
+            >
               <Users className="size-4 text-muted-foreground" aria-hidden="true" /> Saved travellers
               {ready && ` (${profiles.length}/10)`}
             </h2>

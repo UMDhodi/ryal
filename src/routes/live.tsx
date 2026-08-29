@@ -136,7 +136,12 @@ function LivePage() {
               aria-describedby="train-help"
               className="h-12 font-mono text-lg tracking-widest placeholder:text-muted-foreground/50 placeholder:font-sans placeholder:text-sm placeholder:tracking-normal"
             />
-            <Button type="submit" size="lg" className="h-12 sm:px-10" disabled={number.length !== 5}>
+            <Button
+              type="submit"
+              size="lg"
+              className="h-12 sm:px-10"
+              disabled={number.length !== 5}
+            >
               <Radio className="size-4" aria-hidden="true" /> Track
             </Button>
           </div>
@@ -152,7 +157,8 @@ function LivePage() {
             </div>
             <h2 className="mt-4 font-display text-lg font-bold">Track Any Train Live</h2>
             <p className="mt-1.5 text-sm text-muted-foreground max-w-md mx-auto">
-              Enter a 5-digit train number above to track real-time station arrival times, current location, expected delays, and platform numbers.
+              Enter a 5-digit train number above to track real-time station arrival times, current
+              location, expected delays, and platform numbers.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
               <span className="text-xs text-muted-foreground">Quick test:</span>
@@ -181,7 +187,11 @@ function LivePage() {
               <span
                 aria-hidden="true"
                 className={`size-2.5 rounded-full ${
-                  error ? "bg-destructive" : paused ? "bg-muted-foreground" : "bg-success animate-pulse"
+                  error
+                    ? "bg-destructive"
+                    : paused
+                      ? "bg-muted-foreground"
+                      : "bg-success animate-pulse"
                 }`}
               />
               <p className="text-sm text-muted-foreground" aria-live="polite">
@@ -297,7 +307,9 @@ function LivePage() {
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-baseline gap-2">
                             <p className="font-medium">{s.name}</p>
-                            <span className="font-mono text-xs text-muted-foreground">{s.code}</span>
+                            <span className="font-mono text-xs text-muted-foreground">
+                              {s.code}
+                            </span>
                             <span className="ml-auto font-mono text-sm">{s.actual}</span>
                           </div>
                           <p className="mt-0.5 text-xs text-muted-foreground">

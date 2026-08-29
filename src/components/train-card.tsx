@@ -49,7 +49,8 @@ export function TrainCard({
             </div>
             <div className="flex flex-1 flex-col items-center gap-1.5">
               <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                <Clock className="size-3.5" aria-hidden="true" /> {formatDuration(train.durationMins)}
+                <Clock className="size-3.5" aria-hidden="true" />{" "}
+                {formatDuration(train.durationMins)}
               </span>
               <div className="rail-track w-full" aria-hidden="true" />
               <span className="text-[11px] text-muted-foreground">
@@ -78,7 +79,14 @@ export function TrainCard({
           <Link
             key={a.cls}
             to="/book"
-            search={{ train: train.number, from: train.from, to: train.to, date, cls: a.cls, quota }}
+            search={{
+              train: train.number,
+              from: train.from,
+              to: train.to,
+              date,
+              cls: a.cls,
+              quota,
+            }}
             aria-label={`Book ${CLASS_LABELS[a.cls]}, ${a.status === "AVAILABLE" ? `${a.count} seats available` : a.status === "RAC" ? `RAC ${a.count}` : `waiting list ${a.count}`}, fare ${a.fare} rupees, ${a.probability} percent chance of confirmation`}
             className={`min-w-[9.5rem] rounded-xl border px-3 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${statusTone(a)}`}
           >
@@ -99,10 +107,7 @@ export function TrainCard({
             <div className="text-[11px] opacity-80">{a.probability}% chance</div>
           </Link>
         ))}
-        <Button
-          asChild
-          className="ml-auto min-h-11 self-center px-8"
-        >
+        <Button asChild className="ml-auto min-h-11 self-center px-8">
           <Link
             to="/book"
             search={{

@@ -34,10 +34,19 @@ export function PaymentIcon({ id, className = "size-9" }: { id: string; classNam
       return (
         <svg aria-hidden="true" viewBox="0 0 40 40" className={box} role="presentation">
           <rect width="40" height="40" rx="9" fill="#ffffff" stroke="#d8d8d8" />
-          <path d="M20 12a8 8 0 1 0 7.7 10.2h-7.7v-4.4h12.2a10 10 0 0 1 .1 1.8A12 12 0 1 1 20 8z" fill="#4285f4" />
+          <path
+            d="M20 12a8 8 0 1 0 7.7 10.2h-7.7v-4.4h12.2a10 10 0 0 1 .1 1.8A12 12 0 1 1 20 8z"
+            fill="#4285f4"
+          />
           <path d="M8.6 25.6A12 12 0 0 1 8 20h4.2a8 8 0 0 0 .4 2.6z" fill="#fbbc04" />
-          <path d="M12.6 22.6A8 8 0 0 0 20 28a7.9 7.9 0 0 0 5.1-1.8l3 2.9A12 12 0 0 1 9.4 27z" fill="#34a853" />
-          <path d="M20 12a7.9 7.9 0 0 1 5 1.8l3-2.9A12 12 0 0 0 9.4 13l3.5 2.7A8 8 0 0 1 20 12z" fill="#ea4335" />
+          <path
+            d="M12.6 22.6A8 8 0 0 0 20 28a7.9 7.9 0 0 0 5.1-1.8l3 2.9A12 12 0 0 1 9.4 27z"
+            fill="#34a853"
+          />
+          <path
+            d="M20 12a7.9 7.9 0 0 1 5 1.8l3-2.9A12 12 0 0 0 9.4 13l3.5 2.7A8 8 0 0 1 20 12z"
+            fill="#ea4335"
+          />
         </svg>
       );
 

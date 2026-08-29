@@ -77,11 +77,7 @@ export function usePassengerProfiles() {
       const name = patch.name.trim();
       if (name.length < 2 || !patch.age) return;
       const profile: PassengerProfile = { ...patch, name, id: profileId(name, patch.age) };
-      setAll(
-        items.map((p) =>
-          p.id === id ? profile : p,
-        ),
-      );
+      setAll(items.map((p) => (p.id === id ? profile : p)));
 
       savePassengerToFirebase(profile).catch((err) => {
         console.warn("Could not update passenger profile in Firestore:", err);

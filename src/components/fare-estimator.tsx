@@ -42,7 +42,8 @@ export function FareEstimator({
     return [...set];
   }, [trains]);
 
-  const initialClass = (classes.includes(cls as ClassCode) ? cls : classes[0]) as ClassCode | undefined;
+  const initialClass = (classes.includes(cls as ClassCode) ? cls : classes[0]) as
+    ClassCode | undefined;
   const [selectedClass, setSelectedClass] = useState<ClassCode | undefined>(initialClass);
   const [selectedQuota, setSelectedQuota] = useState(quota);
   const [count, setCount] = useState(1);
@@ -51,7 +52,8 @@ export function FareEstimator({
 
   const baseline = useMemo(() => baselineFare(trains), [trains]);
   const fare = useMemo(
-    () => (active ? estimateFare(classFares(trains, active), selectedQuota, count, baseline) : null),
+    () =>
+      active ? estimateFare(classFares(trains, active), selectedQuota, count, baseline) : null,
     [trains, active, selectedQuota, count, baseline],
   );
   const time = useMemo(() => (active ? estimateTime(trains, active) : null), [trains, active]);
@@ -87,7 +89,6 @@ export function FareEstimator({
   }
 
   if (!active || !fare || !time) return null;
-
 
   return (
     <section
@@ -236,7 +237,6 @@ export function FareEstimator({
               <dd className="tabular-nums">₹{fare.total}</dd>
             </div>
           </dl>
-
         </div>
 
         <div className="rounded-xl border border-border bg-secondary/40 p-4">

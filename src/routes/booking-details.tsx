@@ -7,11 +7,13 @@ import {
   Circle,
   Clock3,
   Download,
+  Printer,
   ReceiptIndianRupee,
   ShieldCheck,
   Ticket,
   TrainFront,
   Users,
+  XCircle,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -24,6 +26,9 @@ import { bookingTimeline, useBookings, type Booking } from "@/lib/booking-store"
 import { downloadTicketPdf } from "@/lib/ticket-pdf";
 import { formatRupees, paymentMethod } from "@/lib/wallet";
 import { CLASS_LABELS, stationLabel, type ClassCode } from "@/lib/rail-data";
+import { CancelBookingDialog } from "@/components/cancel-booking-dialog";
+import { TicketPrintModal } from "@/components/ticket-print-modal";
+import { TicketQrCard } from "@/components/ticket-qr-card";
 import { RequireAuth } from "@/components/require-auth";
 
 export const Route = createFileRoute("/booking-details")({
@@ -75,9 +80,7 @@ function RefundBadge({ booking }: { booking: Booking }) {
     );
   }
   if (booking.refundStatus === "completed") {
-    return (
-      <Badge className="bg-destructive/15 text-destructive">Cancelled · refunded</Badge>
-    );
+    return <Badge className="bg-destructive/15 text-destructive">Cancelled · refunded</Badge>;
   }
   if (booking.refundStatus === "failed") {
     return (
@@ -92,12 +95,13 @@ function RefundBadge({ booking }: { booking: Booking }) {
 function BookingDetailsPage() {
   const { pnr } = Route.useSearch();
   const navigate = useNavigate();
-  const { bookings, ready } = useBookings();
+  const { bookings, ready, refresh } = useBookings();
   const [query, setQuery] = useState(pnr);
 
   const booking = useMemo(() => bookings.find((b) => b.pnr === pnr), [bookings, pnr]);
   const steps = useMemo(() => (booking ? bookingTimeline(booking) : []), [booking]);
   const method = paymentMethod(booking?.paidWith ?? "");
+  const isCancelled = booking?.status === "cancelled";
 
   const baseTotal = booking ? booking.fare * booking.passengers.length : 0;
 
@@ -295,18 +299,32 @@ function BookingDetailsPage() {
                 )}
               </section>
 
-              <section className="space-y-2 rounded-2xl border border-border bg-card p-6 shadow-rail">
+              <TicketQrCard booking={booking} />
+
+              <section className="space-y-2.5 rounded-2xl border border-border bg-card p-6 shadow-rail">
                 <h2 className="font-display text-base font-semibold">Actions</h2>
-                <Button
-                  type="button"
-                  className="min-h-11 w-full"
-                  onClick={() => void downloadTicketPdf(booking)}
-                >
-                  <Download className="size-4" aria-hidden="true" /> Download PDF ticket
-                </Button>
+                <TicketPrintModal
+                  booking={booking}
+                  trigger={
+                    <Button type="button" className="min-h-11 w-full gap-2">
+                      <Printer className="size-4" aria-hidden="true" /> Print / Download Ticket
+                    </Button>
+                  }
+                />
+                {!isCancelled && (
+                  <CancelBookingDialog
+                    booking={booking}
+                    onCancelled={() => refresh()}
+                    trigger={
+                      <Button type="button" variant="destructive" className="min-h-11 w-full gap-2">
+                        <XCircle className="size-4" aria-hidden="true" /> Cancel Booking & Refund
+                      </Button>
+                    }
+                  />
+                )}
                 <Button asChild variant="outline" className="min-h-11 w-full">
                   <Link to="/receipt" search={{ pnr: booking.pnr }}>
-                    <ReceiptIndianRupee className="size-4" aria-hidden="true" /> Receipt & cancel
+                    <ReceiptIndianRupee className="size-4" aria-hidden="true" /> View Receipt
                   </Link>
                 </Button>
                 <Button asChild variant="ghost" className="min-h-11 w-full">
@@ -315,8 +333,8 @@ function BookingDetailsPage() {
                   </Link>
                 </Button>
                 <p className="inline-flex items-center gap-2 pt-2 text-xs text-muted-foreground">
-                  <ShieldCheck className="size-4" aria-hidden="true" /> Demo booking stored on this
-                  device only.
+                  <ShieldCheck className="size-4" aria-hidden="true" /> Official e-Ticket format
+                  with 2D QR Verification.
                 </p>
               </section>
             </aside>

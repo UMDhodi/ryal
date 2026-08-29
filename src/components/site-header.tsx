@@ -30,8 +30,7 @@ import { AuthDialog } from "@/components/auth-dialog";
 
 const linkBase =
   "rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-const activeClass =
-  "bg-secondary text-foreground shadow-[inset_0_-2px_0_0_var(--color-primary)]";
+const activeClass = "bg-secondary text-foreground shadow-[inset_0_-2px_0_0_var(--color-primary)]";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -117,16 +116,24 @@ export function SiteHeader() {
                     <Ticket className="mt-0.5 size-4 text-primary" aria-hidden="true" />
                     <span>
                       <span className="block text-sm font-medium">My Bookings</span>
-                      <span className="block text-xs text-muted-foreground">Journey status timeline</span>
+                      <span className="block text-xs text-muted-foreground">
+                        Journey status timeline
+                      </span>
                     </span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to="/booking-details" search={{ pnr: "" }} className="flex items-start gap-3">
+                  <Link
+                    to="/booking-details"
+                    search={{ pnr: "" }}
+                    className="flex items-start gap-3"
+                  >
                     <FileText className="mt-0.5 size-4 text-primary" aria-hidden="true" />
                     <span>
                       <span className="block text-sm font-medium">Booking Details</span>
-                      <span className="block text-xs text-muted-foreground">Passengers, fare, history</span>
+                      <span className="block text-xs text-muted-foreground">
+                        Passengers, fare, history
+                      </span>
                     </span>
                   </Link>
                 </DropdownMenuItem>
@@ -135,7 +142,9 @@ export function SiteHeader() {
                     <ReceiptIndianRupee className="mt-0.5 size-4 text-primary" aria-hidden="true" />
                     <span>
                       <span className="block text-sm font-medium">Receipts</span>
-                      <span className="block text-xs text-muted-foreground">Payments, refunds, cancel</span>
+                      <span className="block text-xs text-muted-foreground">
+                        Payments, refunds, cancel
+                      </span>
                     </span>
                   </Link>
                 </DropdownMenuItem>
@@ -144,7 +153,9 @@ export function SiteHeader() {
                     <Users className="mt-0.5 size-4 text-primary" aria-hidden="true" />
                     <span>
                       <span className="block text-sm font-medium">Travellers</span>
-                      <span className="block text-xs text-muted-foreground">Saved passenger profiles</span>
+                      <span className="block text-xs text-muted-foreground">
+                        Saved passenger profiles
+                      </span>
                     </span>
                   </Link>
                 </DropdownMenuItem>
@@ -153,7 +164,9 @@ export function SiteHeader() {
                     <Wallet className="mt-0.5 size-4 text-primary" aria-hidden="true" />
                     <span>
                       <span className="block text-sm font-medium">Wallet</span>
-                      <span className="block text-xs text-muted-foreground">Balance and transactions</span>
+                      <span className="block text-xs text-muted-foreground">
+                        Balance and transactions
+                      </span>
                     </span>
                   </Link>
                 </DropdownMenuItem>
@@ -264,7 +277,10 @@ export function SiteHeader() {
                     to="/"
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
-                    activeProps={{ className: "bg-secondary text-foreground", "aria-current": "page" }}
+                    activeProps={{
+                      className: "bg-secondary text-foreground",
+                      "aria-current": "page",
+                    }}
                     activeOptions={{ exact: true }}
                   >
                     <Ticket className="size-4 text-primary" aria-hidden="true" />
@@ -274,7 +290,10 @@ export function SiteHeader() {
                     to="/trains"
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
-                    activeProps={{ className: "bg-secondary text-foreground", "aria-current": "page" }}
+                    activeProps={{
+                      className: "bg-secondary text-foreground",
+                      "aria-current": "page",
+                    }}
                   >
                     <Search className="size-4 text-primary" aria-hidden="true" />
                     Find Trains
@@ -284,7 +303,10 @@ export function SiteHeader() {
                     search={{ from: "", to: "", date: "" }}
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
-                    activeProps={{ className: "bg-secondary text-foreground", "aria-current": "page" }}
+                    activeProps={{
+                      className: "bg-secondary text-foreground",
+                      "aria-current": "page",
+                    }}
                   >
                     <Zap className="size-4 text-primary" aria-hidden="true" />
                     Tatkal
@@ -293,7 +315,10 @@ export function SiteHeader() {
                     to="/pnr"
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
-                    activeProps={{ className: "bg-secondary text-foreground", "aria-current": "page" }}
+                    activeProps={{
+                      className: "bg-secondary text-foreground",
+                      "aria-current": "page",
+                    }}
                   >
                     <FileText className="size-4 text-primary" aria-hidden="true" />
                     PNR Status
@@ -302,7 +327,10 @@ export function SiteHeader() {
                     to="/live"
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
-                    activeProps={{ className: "bg-secondary text-foreground", "aria-current": "page" }}
+                    activeProps={{
+                      className: "bg-secondary text-foreground",
+                      "aria-current": "page",
+                    }}
                   >
                     <Radar className="size-4 text-primary" aria-hidden="true" />
                     Live Status
@@ -316,7 +344,10 @@ export function SiteHeader() {
                     search={{ pnr: "" }}
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
-                    activeProps={{ className: "bg-secondary text-foreground", "aria-current": "page" }}
+                    activeProps={{
+                      className: "bg-secondary text-foreground",
+                      "aria-current": "page",
+                    }}
                   >
                     <Ticket className="size-4 text-primary" aria-hidden="true" />
                     My Bookings
@@ -326,7 +357,10 @@ export function SiteHeader() {
                     search={{ pnr: "" }}
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
-                    activeProps={{ className: "bg-secondary text-foreground", "aria-current": "page" }}
+                    activeProps={{
+                      className: "bg-secondary text-foreground",
+                      "aria-current": "page",
+                    }}
                   >
                     <FileText className="size-4 text-primary" aria-hidden="true" />
                     Booking Details
@@ -336,7 +370,10 @@ export function SiteHeader() {
                     search={{ pnr: "" }}
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
-                    activeProps={{ className: "bg-secondary text-foreground", "aria-current": "page" }}
+                    activeProps={{
+                      className: "bg-secondary text-foreground",
+                      "aria-current": "page",
+                    }}
                   >
                     <ReceiptIndianRupee className="size-4 text-primary" aria-hidden="true" />
                     Receipts
@@ -345,7 +382,10 @@ export function SiteHeader() {
                     to="/passengers"
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
-                    activeProps={{ className: "bg-secondary text-foreground", "aria-current": "page" }}
+                    activeProps={{
+                      className: "bg-secondary text-foreground",
+                      "aria-current": "page",
+                    }}
                   >
                     <Users className="size-4 text-primary" aria-hidden="true" />
                     Travellers
@@ -354,7 +394,10 @@ export function SiteHeader() {
                     to="/wallet"
                     onClick={() => setOpen(false)}
                     className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
-                    activeProps={{ className: "bg-secondary text-foreground", "aria-current": "page" }}
+                    activeProps={{
+                      className: "bg-secondary text-foreground",
+                      "aria-current": "page",
+                    }}
                   >
                     <Wallet className="size-4 text-primary" aria-hidden="true" />
                     Wallet
