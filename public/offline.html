@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>You're offline — Rayl</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --navy: #0f1c3f;
+        --navy-soft: #16274f;
+        --saffron: #ff8a2b;
+        --text: #eef2ff;
+        --muted: #a5b0cc;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: radial-gradient(120% 80% at 50% 0%, var(--navy-soft), var(--navy));
+        color: var(--text);
+        font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 36px 26px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--saffron);
+      }
+      h1 { margin: 16px 0 8px; font-size: 24px; line-height: 1.2; }
+      p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+      .track {
+        margin: 24px 0;
+        height: 6px;
+        border-radius: 999px;
+        background: repeating-linear-gradient(90deg, var(--saffron) 0 14px, transparent 14px 26px);
+        opacity: 0.55;
+      }
+      button {
+        min-height: 44px;
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        background: var(--saffron);
+        color: #26160a;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+      .hint { margin-top: 14px; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="badge">Rayl</span>
+      <h1>Signal lost between stations</h1>
+      <div class="track" aria-hidden="true"></div>
+      <p>
+        You're offline right now. Pages you've already visited stay available — reconnect to load
+        fresh train searches, PNR status and live running.
+      </p>
+      <div class="hint">
+        <button type="button" onclick="location.reload()">Try again</button>
+      </div>
+    </main>
+    <script>
+      addEventListener("online", () => location.reload());
+    </script>
+  </body>
+</html>
